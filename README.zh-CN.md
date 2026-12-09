@@ -52,6 +52,7 @@ A curated map of AI security tools, people, teams, and research frontiers.
 | [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | 模型安全评测 | 自动化红队与稳健拒答评测框架，适合研究越狱与模型拒答行为 | 聚焦模型安全行为，结果不能直接代表应用权限或数据隔离安全 |
 | [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | 网络安全评测 | Purple Llama 中的网络安全评测工具集，用于研究模型的相关安全风险与能力 | 各子基准衡量对象不同，比较前应对齐任务与版本；关联：[Meta Purple Llama](#team-meta) |
 | [REA（Reverse Engineer Anything）](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | AI 辅助逆向 | 通过 CLI 和 MCP 将编程 Agent 连接到二进制、应用及运行时分析工具，适合 AI 辅助逆向与安全研究；[官网](https://rea.tools/) | 原生分析依赖 Ghidra、Hopper 等引擎及其目标支持范围；运行时采集使用当前用户权限，传给 Agent 的分析结果受其模型供应商的数据政策约束；审阅：2026-10-29 |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | 自主红队 | 基于 LangGraph、Kali 沙箱、Neo4j 攻击图谱与可选 REA/Ghidra 逆向工作负载的多智能体自主红队框架，支持经授权的攻击链验证、CLI/MCP 接入与 SDK 集成；[官网](https://decepticon.red/) | 须严格在书面授权与隔离实验环境中运行；软件层 RoE 校验不能替代网络与权限隔离，接入外部模型受对应供应商数据政策约束；其公布的 XBOW 评测（102/104）向 Agent 提供了漏洞类别标签提示，Offensive Vaccine 仍属规划功能，且项目正经历向 Rust 重写；关联：[REA](https://github.com/morluto/rea)、[Ghidra](https://github.com/NationalSecurityAgency/ghidra)；审阅：2026-12-09 |
 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NationalSecurityAgency/ghidra?style=social) | 基础逆向工具 | NSA 开源的软件逆向工程框架，提供反汇编、反编译、图表与脚本能力，支持交互与自动化分析；常作为 REA 等 AI 辅助逆向工具的原生分析引擎 | 非 AI 原生工具；反编译与分析结果仍需分析人员复核；关联：[REA](https://github.com/morluto/rea)；审阅：2026-11-30 |
 | [angr](https://github.com/angr/angr)<br>![GitHub Repo stars](https://img.shields.io/github/stars/angr/angr?style=social) | 基础逆向工具 | 加州大学圣巴巴拉分校安全实验室、ASU SEFCOM 与 Shellphish 社区维护的 Python 二进制分析框架，支持符号执行、控制流与数据依赖分析、反编译；可作为 AI 二进制分析代理的底层引擎 | 符号执行在大型真实二进制上面临路径爆炸问题；结果依赖运行环境与库函数建模；审阅：2026-11-30 |
 | [frida](https://github.com/frida/frida)<br>![GitHub Repo stars](https://img.shields.io/github/stars/frida/frida?style=social) | 基础逆向工具 | 跨平台动态插桩工具包，可向运行中的进程注入脚本以观察和修改运行时行为；适合作为 AI 辅助分析的运行时采集后端 | 只能观测实际执行到的路径；需要目标进程的注入权限，且可能被反调试、反篡改机制拦截；审阅：2026-11-30 |
@@ -126,7 +127,7 @@ A curated map of AI security tools, people, teams, and research frontiers.
 - **核心问题：** 如何评价 AI 在代码安全、漏洞研究与防御任务中的实际价值？
 - **证据入口：** [Purple Llama / CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)。
 - **相关团队：** [Meta Purple Llama](#team-meta)。
-- **相关工具：** [REA](https://github.com/morluto/rea)，用于通过 Agent 分析二进制与应用行为。
+- **相关工具：** [REA](https://github.com/morluto/rea)（通过 Agent 分析二进制与应用行为），以及 [Decepticon](https://github.com/BitterSecurity/Decepticon)（多智能体自主红队编排，参见[深入介绍帖](https://github.com/ikaijua/awesome-ai-security/discussions/8)）。
 - **开放问题：** 相比已有工具是否带来可验证的增益？如何同时衡量误报、成本、人工复核负担与任务成功率？
 
 <a id="discussions"></a>
