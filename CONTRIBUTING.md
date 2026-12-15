@@ -36,7 +36,7 @@ Match the columns of the relevant README table. Be concise and summarize in your
 
 **Tools:**
 
-Group tools and benchmarks under `### Category` subsections in the Tools section, mirroring `Awesome-AITools`. Keep the **Tool categories** TOC above the subsections in sync, linking to an explicit `<a id="cat-..."></a>` anchor that is identical across both README languages. When a new category is needed, add its anchor, TOC entry, and subsection in both READMEs.
+Group tools and benchmarks under `### Category` subsections in the Tools section. Keep the **Tool categories** TOC above the subsections in sync, linking to an explicit `<a id="cat-..."></a>` anchor that is identical across both README languages. When a new category is needed, add its anchor, TOC entry, and subsection in both READMEs.
 
 For tools hosted on GitHub, add a dynamic Shields.io star badge below the name in the same cell using `<br>`. Use `https://img.shields.io/github/stars/OWNER/REPO?style=social`, replacing `OWNER/REPO` with the actual repository. For a tool in a repository subdirectory, use the parent repository and its star count. Keep badges synchronized across languages. Stars provide context and are not a quality score.
 

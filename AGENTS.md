@@ -14,7 +14,7 @@ Cover Security for AI and AI for Security, keeping the distinction clear. Distin
 - `LICENSE`: CC BY 4.0 notice for original text and compilation.
 - `AGENTS.md`: English instructions for repository agents.
 
-Keep the repository flat and easy to browse, following the `Awesome-AITools` layout: category TOCs and per-category sections inside the two READMEs, with long-form tool introductions in GitHub Discussions. Do not add a `docs/` directory, a website, resource databases, automation, or dependencies without a concrete need in the requested work.
+Keep the repository flat and easy to browse, with category TOCs and per-category sections inside the two READMEs and long-form tool introductions in GitHub Discussions. Add content to the existing files rather than introducing a `docs/` directory, a website, resource databases, automation, or dependencies without a concrete need in the requested work.
 
 Read the relevant README and contribution guide before editing. Preserve existing user changes and keep edits focused on the request.
 
@@ -55,7 +55,7 @@ Read the relevant README and contribution guide before editing. Preserve existin
 ## Markdown conventions
 
 - Match the existing tables and keep descriptions concise and neutral.
-- Group tools and benchmarks under `### Category` subsections in the Tools section (mirroring `Awesome-AITools`), preceded by a **Tool categories** TOC linking to explicit `<a id="cat-..."></a>` anchors shared across both languages. Each category table has Tool, Purpose and use cases, and Limitations and considerations columns.
+- Group tools and benchmarks under `### Category` subsections in the Tools section, preceded by a **Tool categories** TOC linking to explicit `<a id="cat-..."></a>` anchors shared across both languages. Each category table has Tool, Purpose and use cases, and Limitations and considerations columns.
 - For GitHub-hosted tools, add `![GitHub Repo stars](https://img.shields.io/github/stars/OWNER/REPO?style=social)` after `<br>` in the name cell, using the actual repository owner and name. Subdirectory tools use their parent repository's stars. Keep badges synchronized across languages; stars are context, not a quality score.
 - Preserve explicit HTML anchors so internal navigation works across languages.
 - Use relative links for repository files and direct HTTPS links for external resources; avoid tracking parameters.
