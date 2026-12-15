@@ -33,7 +33,7 @@ A curated map of AI security tools, people, teams, and research frontiers.
 
 可以这样判断：防止 AI 助手被攻击，属于 **Security for AI**；让这个助手去分析其他软件，属于 **AI for Security**。两个视角可以重叠：执行安全任务的 AI Agent，本身也需要防范恶意输入和过度权限。分类要看资源的用途与分析对象，而不是内部有没有使用 AI。
 
-本仓库同时覆盖这两个视角。另外，有害内容、拒答行为等模型安全评测，与应用是否会泄漏数据、执行未授权操作等系统安全问题，需要分别理解。
+本仓库同时覆盖这两个视角。另外，有害内容、拒答行为等模型安全评测，以及用于研究和修改拒答等行为的免训练模型修改工具，与应用是否会泄漏数据、执行未授权操作等系统安全问题，需要分别理解。
 
 <a id="tools"></a>
 ## 工具 Tools
@@ -51,6 +51,8 @@ A curated map of AI security tools, people, teams, and research frontiers.
 | [AgentDojo](https://github.com/ethz-spylab/agentdojo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/ethz-spylab/agentdojo?style=social) | Agent 评测 | 在工具调用任务中评测 Agent 的提示注入攻击与防御 | 需同时观察正常任务完成和攻击效果；关联：[SPY Lab](#team-spylab)、[Florian Tramèr](#person-florian) |
 | [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | 模型安全评测 | 自动化红队与稳健拒答评测框架，适合研究越狱与模型拒答行为 | 聚焦模型安全行为，结果不能直接代表应用权限或数据隔离安全 |
 | [XSTest](https://github.com/paul-rottger/xstest)<br>![GitHub Repo stars](https://img.shields.io/github/stars/paul-rottger/xstest?style=social) | 模型安全评测 | 包含 250 条安全提示与 200 条不安全对照提示的基准测试集，用于评测大语言模型的过度安全与误拒行为；附 [NAACL 2024 论文](https://aclanthology.org/2024.naacl-long.301/)与自动评估脚本 | 聚焦单轮英文文本下的模型拒答校准，不能代表应用权限或数据隔离安全；需结合 200 条有害对照集解读并复核自动分类器判定；审阅：2026-12-10 |
+| [Heretic](https://github.com/p-e-w/heretic)<br>![GitHub Repo stars](https://img.shields.io/github/stars/p-e-w/heretic?style=social) | 免训练模型修改 | 常用于自动执行 abliteration 与去审查；通过 Optuna TPE 联合优化拒答率与 KL 散度，提供任意秩消融（ARA）、定向消融等可插拔修改器和评分器，也可用于减少套话、降低谄媚等行为调整 | 原仓库已于 2026-11-28 归档（见[归档说明](https://github.com/p-e-w/heretic/issues/601)），因可复现流程与社区 fork 价值保留；采用 AGPL-3.0 许可；修改后的模型仍需用 [HarmBench](https://github.com/centerforaisafety/HarmBench)、[XSTest](https://github.com/paul-rottger/xstest) 等做独立安全与能力回归；审阅：2026-12-15 |
+| [OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)<br>![GitHub Repo stars](https://img.shields.io/github/stars/elder-plinius/OBLITERATUS?style=social) | 免训练模型修改 | 常用于 abliteration 与去审查的 LLM 可解释性与对齐研究套件；支持 MoE 专家粒度消融、CoT 感知消融、白化 SVD 提取、15 个分析模块、可逆激活引导、GGUF 编辑与混合精度量化规划及 checkpoint 校验 | 功能模块多，大模型对显存与算力要求较高；`main` 分支文档可能领先于最新 tag；本地 CLI 遥测默认关闭（opt-in），Hugging Face Spaces 默认开启遥测；修改后的模型需独立复核安全与能力；审阅：2026-12-15 |
 | [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | 网络安全评测 | Purple Llama 中的网络安全评测工具集，用于研究模型的相关安全风险与能力 | 各子基准衡量对象不同，比较前应对齐任务与版本；关联：[Meta Purple Llama](#team-meta) |
 | [REA（Reverse Engineer Anything）](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | AI 辅助逆向 | 通过 CLI 和 MCP 将编程 Agent 连接到二进制、应用及运行时分析工具，适合 AI 辅助逆向与安全研究；[官网](https://rea.tools/) | 原生分析依赖 Ghidra、Hopper 等引擎及其目标支持范围；运行时采集使用当前用户权限，传给 Agent 的分析结果受其模型供应商的数据政策约束；审阅：2026-10-29 |
 | [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | 自主红队 | 基于 LangGraph、Kali 沙箱、Neo4j 攻击图谱与可选 REA/Ghidra 逆向工作负载的多智能体自主红队框架，支持经授权的攻击链验证、CLI/MCP 接入与 SDK 集成；[官网](https://decepticon.red/) | 须严格在书面授权与隔离实验环境中运行；软件层 RoE 校验不能替代网络与权限隔离，接入外部模型受对应供应商数据政策约束；其公布的 XBOW 评测（102/104）向 Agent 提供了漏洞类别标签提示，Offensive Vaccine 仍属规划功能，且项目正经历向 Rust 重写；关联：[REA](https://github.com/morluto/rea)、[Ghidra](https://github.com/NationalSecurityAgency/ghidra)；审阅：2026-12-09 |
