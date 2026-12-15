@@ -36,12 +36,17 @@ Match the columns of the relevant README table. Be concise and summarize in your
 
 **Tools:**
 
-Keep all tools and benchmarks in a single table. Use the Category column to distinguish use cases rather than creating separate subsection tables.
+Group tools and benchmarks under `### Category` subsections in the Tools section. Keep the **Tool categories** TOC above the subsections in sync, linking to an explicit `<a id="cat-..."></a>` anchor that is identical across both README languages. When a new category is needed, add its anchor, TOC entry, and subsection in both READMEs.
 
 For tools hosted on GitHub, add a dynamic Shields.io star badge below the name in the same cell using `<br>`. Use `https://img.shields.io/github/stars/OWNER/REPO?style=social`, replacing `OWNER/REPO` with the actual repository. For a tool in a repository subdirectory, use the parent repository and its star count. Keep badges synchronized across languages. Stars provide context and are not a quality score.
 
 ```markdown
-| [Name](official-repository-or-documentation) | Category | Problem addressed and use cases | Requirements, limitations, and related teams; reviewed: YYYY-MM-DD |
+<a id="cat-example"></a>
+### Category name
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Name](official-repository-or-documentation) | Problem addressed and use cases | Requirements, limitations, and related teams; reviewed: YYYY-MM-DD |
 ```
 
 **People:**
