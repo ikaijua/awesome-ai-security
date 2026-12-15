@@ -38,27 +38,103 @@ A curated map of AI security tools, people, teams, and research frontiers.
 <a id="tools"></a>
 ## 工具 Tools
 
-| 工具 | 类别 | 用途与适用场景 | 使用边界 |
-| --- | --- | --- | --- |
-| [garak](https://github.com/NVIDIA/garak)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA/garak?style=social) | 红队与评测 | LLM 漏洞探测框架，通过多种探针检查提示注入、数据泄漏、越狱等问题；适合建立基础扫描流程 | 结果依赖探针和判定器，需要结合真实应用复核；关联：[NVIDIA](#team-nvidia) |
-| [PyRIT](https://github.com/microsoft/PyRIT)<br>![GitHub Repo stars](https://img.shields.io/github/stars/microsoft/PyRIT?style=social) | 红队与评测 | 生成式 AI 风险识别框架，适合编排攻击、目标调用与评分流程 | 需要配置目标与评价标准，不能用一次运行代替完整评估；关联：[Microsoft](#team-microsoft) |
-| [promptfoo](https://github.com/promptfoo/promptfoo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/promptfoo/promptfoo?style=social) | 红队与评测 | 提示词、Agent 与 RAG 测试及红队工具，适合配置驱动的回归测试与 CI 集成 | 区分开源功能与托管服务；覆盖范围取决于测试配置与可访问接口 |
-| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA-NeMo/Guardrails?style=social) | 应用防护 | 为 LLM 应用添加可编程的对话与输入输出约束 | 需要针对业务配置和评测；约束层不能替代工具权限控制；关联：[NVIDIA](#team-nvidia) |
-| [LLM Guard](https://github.com/protectai/llm-guard)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/llm-guard?style=social) | 应用防护 | LLM 输入输出扫描与处理工具集，覆盖敏感信息及提示注入等检查场景 | 不同扫描器有不同误报、漏报和运行成本，应逐项评估 |
-| [Agent Scan](https://github.com/snyk/agent-scan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/snyk/agent-scan?style=social) | Agent 与 MCP 安全 | 扫描 Agent 组件、MCP 服务与 Skills 的安全风险；原 MCP-Scan 项目已迁移至此 | 核验扫描模式的数据处理方式与服务依赖；扫描结果不能代替运行时授权和隔离 |
-| [Adversarial Robustness Toolbox（ART）](https://github.com/Trusted-AI/adversarial-robustness-toolbox)<br>![GitHub Repo stars](https://img.shields.io/github/stars/Trusted-AI/adversarial-robustness-toolbox?style=social) | 模型与数据安全 | 机器学习攻防研究工具箱，覆盖规避、投毒、模型提取和隐私推断等研究 | 需确认模型接口和攻击假设；实验结果不直接等同于生产风险 |
-| [ModelScan](https://github.com/protectai/modelscan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/modelscan?style=social) | 模型与数据安全 | 扫描模型序列化文件中的不安全代码，适合模型引入与供应链检查 | 覆盖范围受文件格式与检测规则限制，不能证明模型不存在后门或其他风险 |
-| [AgentDojo](https://github.com/ethz-spylab/agentdojo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/ethz-spylab/agentdojo?style=social) | Agent 评测 | 在工具调用任务中评测 Agent 的提示注入攻击与防御 | 需同时观察正常任务完成和攻击效果；关联：[SPY Lab](#team-spylab)、[Florian Tramèr](#person-florian) |
-| [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | 模型安全评测 | 自动化红队与稳健拒答评测框架，适合研究越狱与模型拒答行为 | 聚焦模型安全行为，结果不能直接代表应用权限或数据隔离安全 |
-| [XSTest](https://github.com/paul-rottger/xstest)<br>![GitHub Repo stars](https://img.shields.io/github/stars/paul-rottger/xstest?style=social) | 模型安全评测 | 包含 250 条安全提示与 200 条不安全对照提示的基准测试集，用于评测大语言模型的过度安全与误拒行为；附 [NAACL 2024 论文](https://aclanthology.org/2024.naacl-long.301/)与自动评估脚本 | 聚焦单轮英文文本下的模型拒答校准，不能代表应用权限或数据隔离安全；需结合 200 条有害对照集解读并复核自动分类器判定；审阅：2026-12-10 |
-| [Heretic](https://github.com/p-e-w/heretic)<br>![GitHub Repo stars](https://img.shields.io/github/stars/p-e-w/heretic?style=social) | 免训练模型修改 | 常用于自动执行 abliteration 与去审查；通过 Optuna TPE 联合优化拒答率与 KL 散度，提供任意秩消融（ARA）、定向消融等可插拔修改器和评分器，也可用于减少套话、降低谄媚等行为调整 | 原仓库已于 2026-11-28 归档（见[归档说明](https://github.com/p-e-w/heretic/issues/601)），因可复现流程与社区 fork 价值保留；采用 AGPL-3.0 许可；修改后的模型仍需用 [HarmBench](https://github.com/centerforaisafety/HarmBench)、[XSTest](https://github.com/paul-rottger/xstest) 等做独立安全与能力回归；审阅：2026-12-15 |
-| [OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)<br>![GitHub Repo stars](https://img.shields.io/github/stars/elder-plinius/OBLITERATUS?style=social) | 免训练模型修改 | 常用于 abliteration 与去审查的 LLM 可解释性与对齐研究套件；支持 MoE 专家粒度消融、CoT 感知消融、白化 SVD 提取、15 个分析模块、可逆激活引导、GGUF 编辑与混合精度量化规划及 checkpoint 校验 | 功能模块多，大模型对显存与算力要求较高；`main` 分支文档可能领先于最新 tag；本地 CLI 遥测默认关闭（opt-in），Hugging Face Spaces 默认开启遥测；修改后的模型需独立复核安全与能力；审阅：2026-12-15 |
-| [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | 网络安全评测 | Purple Llama 中的网络安全评测工具集，用于研究模型的相关安全风险与能力 | 各子基准衡量对象不同，比较前应对齐任务与版本；关联：[Meta Purple Llama](#team-meta) |
-| [REA（Reverse Engineer Anything）](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | AI 辅助逆向 | 通过 CLI 和 MCP 将编程 Agent 连接到二进制、应用及运行时分析工具，适合 AI 辅助逆向与安全研究；[官网](https://rea.tools/) | 原生分析依赖 Ghidra、Hopper 等引擎及其目标支持范围；运行时采集使用当前用户权限，传给 Agent 的分析结果受其模型供应商的数据政策约束；审阅：2026-10-29 |
-| [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | 自主红队 | 基于 LangGraph、Kali 沙箱、Neo4j 攻击图谱与可选 REA/Ghidra 逆向工作负载的多智能体自主红队框架，支持经授权的攻击链验证、CLI/MCP 接入与 SDK 集成；[官网](https://decepticon.red/) | 须严格在书面授权与隔离实验环境中运行；软件层 RoE 校验不能替代网络与权限隔离，接入外部模型受对应供应商数据政策约束；其公布的 XBOW 评测（102/104）向 Agent 提供了漏洞类别标签提示，Offensive Vaccine 仍属规划功能，且项目正经历向 Rust 重写；关联：[REA](https://github.com/morluto/rea)、[Ghidra](https://github.com/NationalSecurityAgency/ghidra)；审阅：2026-12-09 |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NationalSecurityAgency/ghidra?style=social) | 基础逆向工具 | NSA 开源的软件逆向工程框架，提供反汇编、反编译、图表与脚本能力，支持交互与自动化分析；常作为 REA 等 AI 辅助逆向工具的原生分析引擎 | 非 AI 原生工具；反编译与分析结果仍需分析人员复核；关联：[REA](https://github.com/morluto/rea)；审阅：2026-11-30 |
-| [angr](https://github.com/angr/angr)<br>![GitHub Repo stars](https://img.shields.io/github/stars/angr/angr?style=social) | 基础逆向工具 | 加州大学圣巴巴拉分校安全实验室、ASU SEFCOM 与 Shellphish 社区维护的 Python 二进制分析框架，支持符号执行、控制流与数据依赖分析、反编译；可作为 AI 二进制分析代理的底层引擎 | 符号执行在大型真实二进制上面临路径爆炸问题；结果依赖运行环境与库函数建模；审阅：2026-11-30 |
-| [frida](https://github.com/frida/frida)<br>![GitHub Repo stars](https://img.shields.io/github/stars/frida/frida?style=social) | 基础逆向工具 | 跨平台动态插桩工具包，可向运行中的进程注入脚本以观察和修改运行时行为；适合作为 AI 辅助分析的运行时采集后端 | 只能观测实际执行到的路径；需要目标进程的注入权限，且可能被反调试、反篡改机制拦截；审阅：2026-11-30 |
+**工具分类：**
+- [红队与评测](#cat-red-teaming)
+- [应用防护](#cat-application-protection)
+- [Agent 与 MCP 安全](#cat-agent-mcp)
+- [模型与数据安全](#cat-model-data)
+- [Agent 评测](#cat-agent-evaluation)
+- [模型安全评测](#cat-model-safety)
+- [免训练模型修改](#cat-model-modification)
+- [网络安全评测](#cat-cyber-evaluation)
+- [AI 辅助逆向](#cat-ai-re)
+- [自主红队](#cat-autonomous-red-teaming)
+- [基础逆向工具](#cat-foundational-re)
+
+<a id="cat-red-teaming"></a>
+### 红队与评测
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [garak](https://github.com/NVIDIA/garak)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA/garak?style=social) | LLM 漏洞探测框架，通过多种探针检查提示注入、数据泄漏、越狱等问题；适合建立基础扫描流程 | 结果依赖探针和判定器，需要结合真实应用复核；关联：[NVIDIA](#team-nvidia) |
+| [PyRIT](https://github.com/microsoft/PyRIT)<br>![GitHub Repo stars](https://img.shields.io/github/stars/microsoft/PyRIT?style=social) | 生成式 AI 风险识别框架，适合编排攻击、目标调用与评分流程 | 需要配置目标与评价标准，不能用一次运行代替完整评估；关联：[Microsoft](#team-microsoft) |
+| [promptfoo](https://github.com/promptfoo/promptfoo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/promptfoo/promptfoo?style=social) | 提示词、Agent 与 RAG 测试及红队工具，适合配置驱动的回归测试与 CI 集成 | 区分开源功能与托管服务；覆盖范围取决于测试配置与可访问接口 |
+
+<a id="cat-application-protection"></a>
+### 应用防护
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA-NeMo/Guardrails?style=social) | 为 LLM 应用添加可编程的对话与输入输出约束 | 需要针对业务配置和评测；约束层不能替代工具权限控制；关联：[NVIDIA](#team-nvidia) |
+| [LLM Guard](https://github.com/protectai/llm-guard)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/llm-guard?style=social) | LLM 输入输出扫描与处理工具集，覆盖敏感信息及提示注入等检查场景 | 不同扫描器有不同误报、漏报和运行成本，应逐项评估 |
+
+<a id="cat-agent-mcp"></a>
+### Agent 与 MCP 安全
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [Agent Scan](https://github.com/snyk/agent-scan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/snyk/agent-scan?style=social) | 扫描 Agent 组件、MCP 服务与 Skills 的安全风险；原 MCP-Scan 项目已迁移至此 | 核验扫描模式的数据处理方式与服务依赖；扫描结果不能代替运行时授权和隔离 |
+
+<a id="cat-model-data"></a>
+### 模型与数据安全
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [Adversarial Robustness Toolbox（ART）](https://github.com/Trusted-AI/adversarial-robustness-toolbox)<br>![GitHub Repo stars](https://img.shields.io/github/stars/Trusted-AI/adversarial-robustness-toolbox?style=social) | 机器学习攻防研究工具箱，覆盖规避、投毒、模型提取和隐私推断等研究 | 需确认模型接口和攻击假设；实验结果不直接等同于生产风险 |
+| [ModelScan](https://github.com/protectai/modelscan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/modelscan?style=social) | 扫描模型序列化文件中的不安全代码，适合模型引入与供应链检查 | 覆盖范围受文件格式与检测规则限制，不能证明模型不存在后门或其他风险 |
+
+<a id="cat-agent-evaluation"></a>
+### Agent 评测
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [AgentDojo](https://github.com/ethz-spylab/agentdojo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/ethz-spylab/agentdojo?style=social) | 在工具调用任务中评测 Agent 的提示注入攻击与防御 | 需同时观察正常任务完成和攻击效果；关联：[SPY Lab](#team-spylab)、[Florian Tramèr](#person-florian) |
+
+<a id="cat-model-safety"></a>
+### 模型安全评测
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | 自动化红队与稳健拒答评测框架，适合研究越狱与模型拒答行为 | 聚焦模型安全行为，结果不能直接代表应用权限或数据隔离安全 |
+| [XSTest](https://github.com/paul-rottger/xstest)<br>![GitHub Repo stars](https://img.shields.io/github/stars/paul-rottger/xstest?style=social) | 包含 250 条安全提示与 200 条不安全对照提示的基准测试集，用于评测大语言模型的过度安全与误拒行为；附 [NAACL 2024 论文](https://aclanthology.org/2024.naacl-long.301/)与自动评估脚本 | 聚焦单轮英文文本下的模型拒答校准，不能代表应用权限或数据隔离安全；需结合 200 条有害对照集解读并复核自动分类器判定；审阅：2026-12-10 |
+
+<a id="cat-model-modification"></a>
+### 免训练模型修改
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [Heretic](https://github.com/p-e-w/heretic)<br>![GitHub Repo stars](https://img.shields.io/github/stars/p-e-w/heretic?style=social) | 常用于自动执行 abliteration 与去审查；通过 Optuna TPE 联合优化拒答率与 KL 散度，提供任意秩消融（ARA）、定向消融等可插拔修改器和评分器，也可用于减少套话、降低谄媚等行为调整 | 原仓库已于 2026-11-28 归档（见[归档说明](https://github.com/p-e-w/heretic/issues/601)），因可复现流程与社区 fork 价值保留；采用 AGPL-3.0 许可；修改后的模型仍需用 [HarmBench](https://github.com/centerforaisafety/HarmBench)、[XSTest](https://github.com/paul-rottger/xstest) 等做独立安全与能力回归；审阅：2026-12-15 |
+| [OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)<br>![GitHub Repo stars](https://img.shields.io/github/stars/elder-plinius/OBLITERATUS?style=social) | 常用于 abliteration 与去审查的 LLM 可解释性与对齐研究套件；支持 MoE 专家粒度消融、CoT 感知消融、白化 SVD 提取、15 个分析模块、可逆激活引导、GGUF 编辑与混合精度量化规划及 checkpoint 校验 | 功能模块多，大模型对显存与算力要求较高；`main` 分支文档可能领先于最新 tag；本地 CLI 遥测默认关闭（opt-in），Hugging Face Spaces 默认开启遥测；修改后的模型需独立复核安全与能力；审阅：2026-12-15 |
+
+<a id="cat-cyber-evaluation"></a>
+### 网络安全评测
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | Purple Llama 中的网络安全评测工具集，用于研究模型的相关安全风险与能力 | 各子基准衡量对象不同，比较前应对齐任务与版本；关联：[Meta Purple Llama](#team-meta) |
+
+<a id="cat-ai-re"></a>
+### AI 辅助逆向
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [REA（Reverse Engineer Anything）](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | 通过 CLI 和 MCP 将编程 Agent 连接到二进制、应用及运行时分析工具，适合 AI 辅助逆向与安全研究；[官网](https://rea.tools/) | 原生分析依赖 Ghidra、Hopper 等引擎及其目标支持范围；运行时采集使用当前用户权限，传给 Agent 的分析结果受其模型供应商的数据政策约束；审阅：2026-10-29 |
+
+<a id="cat-autonomous-red-teaming"></a>
+### 自主红队
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | 基于 LangGraph、Kali 沙箱、Neo4j 攻击图谱与可选 REA/Ghidra 逆向工作负载的多智能体自主红队框架，支持经授权的攻击链验证、CLI/MCP 接入与 SDK 集成；[官网](https://decepticon.red/) | 须严格在书面授权与隔离实验环境中运行；软件层 RoE 校验不能替代网络与权限隔离，接入外部模型受对应供应商数据政策约束；其公布的 XBOW 评测（102/104）向 Agent 提供了漏洞类别标签提示，Offensive Vaccine 仍属规划功能，且项目正经历向 Rust 重写；关联：[REA](https://github.com/morluto/rea)、[Ghidra](https://github.com/NationalSecurityAgency/ghidra)；审阅：2026-12-09 |
+
+<a id="cat-foundational-re"></a>
+### 基础逆向工具
+
+| 工具 | 用途与适用场景 | 使用边界 |
+| --- | --- | --- |
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NationalSecurityAgency/ghidra?style=social) | NSA 开源的软件逆向工程框架，提供反汇编、反编译、图表与脚本能力，支持交互与自动化分析；常作为 REA 等 AI 辅助逆向工具的原生分析引擎 | 非 AI 原生工具；反编译与分析结果仍需分析人员复核；关联：[REA](https://github.com/morluto/rea)；审阅：2026-11-30 |
+| [angr](https://github.com/angr/angr)<br>![GitHub Repo stars](https://img.shields.io/github/stars/angr/angr?style=social) | 加州大学圣巴巴拉分校安全实验室、ASU SEFCOM 与 Shellphish 社区维护的 Python 二进制分析框架，支持符号执行、控制流与数据依赖分析、反编译；可作为 AI 二进制分析代理的底层引擎 | 符号执行在大型真实二进制上面临路径爆炸问题；结果依赖运行环境与库函数建模；审阅：2026-11-30 |
+| [frida](https://github.com/frida/frida)<br>![GitHub Repo stars](https://img.shields.io/github/stars/frida/frida?style=social) | 跨平台动态插桩工具包，可向运行中的进程注入脚本以观察和修改运行时行为；适合作为 AI 辅助分析的运行时采集后端 | 只能观测实际执行到的路径；需要目标进程的注入权限，且可能被反调试、反篡改机制拦截；审阅：2026-11-30 |
 
 <a id="people"></a>
 ## 人物 People

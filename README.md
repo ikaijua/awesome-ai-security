@@ -36,27 +36,103 @@ This list covers both perspectives. It also distinguishes system security from m
 <a id="tools"></a>
 ## Tools
 
-| Tool | Category | Purpose and use cases | Limitations and considerations |
-| --- | --- | --- | --- |
-| [garak](https://github.com/NVIDIA/garak)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA/garak?style=social) | Red teaming & evaluation | LLM vulnerability scanner with probes for prompt injection, data leakage, jailbreaks, and other weaknesses; useful for baseline scanning | Results depend on probes and detectors and require validation against the actual application; related: [NVIDIA](#team-nvidia) |
-| [PyRIT](https://github.com/microsoft/PyRIT)<br>![GitHub Repo stars](https://img.shields.io/github/stars/microsoft/PyRIT?style=social) | Red teaming & evaluation | Generative AI risk identification framework for orchestrating attacks, target interactions, and scoring | Requires target configuration and evaluation criteria; one run does not constitute a complete assessment; related: [Microsoft](#team-microsoft) |
-| [promptfoo](https://github.com/promptfoo/promptfoo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/promptfoo/promptfoo?style=social) | Red teaming & evaluation | Testing and red teaming for prompts, agents, and RAG systems, with configuration-driven regression testing and CI integration | Distinguish open-source capabilities from hosted services; coverage depends on test configuration and accessible interfaces |
-| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA-NeMo/Guardrails?style=social) | Application protection | Programmable conversation and input/output constraints for LLM applications | Requires application-specific configuration and evaluation; guardrails do not replace tool permission controls; related: [NVIDIA](#team-nvidia) |
-| [LLM Guard](https://github.com/protectai/llm-guard)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/llm-guard?style=social) | Application protection | Input/output scanning and processing toolkit for LLM interactions, including sensitive information and prompt injection checks | Scanners differ in false positives, false negatives, and operating cost; evaluate each for the intended use case |
-| [Agent Scan](https://github.com/snyk/agent-scan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/snyk/agent-scan?style=social) | Agent & MCP security | Security scanning for agent components, MCP servers, and skills; the former MCP-Scan project has moved here | Review data handling and service dependencies for the chosen scanning mode; scanning does not replace runtime authorization and isolation |
-| [Adversarial Robustness Toolbox (ART)](https://github.com/Trusted-AI/adversarial-robustness-toolbox)<br>![GitHub Repo stars](https://img.shields.io/github/stars/Trusted-AI/adversarial-robustness-toolbox?style=social) | Model & data security | Machine learning security research toolkit covering evasion, poisoning, model extraction, and privacy inference | Check model interfaces and attack assumptions; experimental results do not directly establish production risk |
-| [ModelScan](https://github.com/protectai/modelscan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/modelscan?style=social) | Model & data security | Scans serialized model files for unsafe code; useful when importing models and reviewing the model supply chain | Coverage depends on supported formats and detection rules; a clean scan does not establish the absence of backdoors or other risks |
-| [AgentDojo](https://github.com/ethz-spylab/agentdojo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/ethz-spylab/agentdojo?style=social) | Agent evaluation | Evaluates prompt injection attacks and defenses for agents performing tool-use tasks | Examine both legitimate task completion and attack outcomes; related: [SPY Lab](#team-spylab), [Florian Tramèr](#person-florian) |
-| [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | Model safety evaluation | Automated red teaming and robust refusal evaluation framework for studying jailbreaks and model refusal behavior | Focuses on model safety behavior; results do not directly establish application permission or data isolation security |
-| [XSTest](https://github.com/paul-rottger/xstest)<br>![GitHub Repo stars](https://img.shields.io/github/stars/paul-rottger/xstest?style=social) | Model safety evaluation | Benchmark of 250 safe prompts and 200 unsafe contrast prompts for evaluating exaggerated safety (over-refusal) behaviors in LLMs; includes [NAACL 2024 paper](https://aclanthology.org/2024.naacl-long.301/) and automated classification scripts | Focuses on single-turn English refusal calibration rather than application permissions or data isolation; interpret safe prompts alongside the 200 unsafe contrast prompts and verify automated classifier judgments; reviewed: 2026-12-10 |
-| [Heretic](https://github.com/p-e-w/heretic)<br>![GitHub Repo stars](https://img.shields.io/github/stars/p-e-w/heretic?style=social) | Training-free model modification | Commonly used for automated abliteration and censorship removal; jointly optimizes refusal rate and KL divergence via Optuna TPE, with pluggable modifiers (arbitrary-rank ablation and directional ablation) and scorer plugins, plus configurations for reducing slop and sycophancy | Upstream repository archived on 2026-11-28 ([notice](https://github.com/p-e-w/heretic/issues/601)); retained for its reproducible workflow and community forks; AGPL-3.0; edited models still need independent safety and capability checks (e.g., [HarmBench](https://github.com/centerforaisafety/HarmBench), [XSTest](https://github.com/paul-rottger/xstest)); reviewed: 2026-12-15 |
-| [OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)<br>![GitHub Repo stars](https://img.shields.io/github/stars/elder-plinius/OBLITERATUS?style=social) | Training-free model modification | Commonly used for abliteration and censorship removal as an LLM interpretability and alignment research suite; supports MoE expert-granular ablation, CoT-aware ablation, whitened SVD extraction, 15 analysis modules, reversible activation steering, GGUF editing and quantization planning, and checkpoint verification | Feature-heavy with substantial GPU requirements for larger models; `main` documentation may cover features ahead of the latest tagged release; local CLI telemetry is opt-in, while Hugging Face Spaces telemetry is on by default; verify edited models independently; reviewed: 2026-12-15 |
-| [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | Cybersecurity evaluation | Cybersecurity evaluation suite within Purple Llama for studying model-related security risks and capabilities | Sub-benchmarks measure different properties; align tasks and versions before comparing results; related: [Meta Purple Llama](#team-meta) |
-| [REA (Reverse Engineer Anything)](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | AI-assisted reverse engineering | CLI and MCP tools connecting coding agents to binary, application, and runtime analysis; useful for AI-assisted reverse engineering and security investigation; [official website](https://rea.tools/) | Native analysis depends on engines such as Ghidra or Hopper and their supported targets; runtime capture uses the user's permissions, and analysis results passed to the agent are subject to its model provider's data policy; reviewed: 2026-10-29 |
-| [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | Autonomous red teaming | Multi-agent autonomous red-teaming framework using LangGraph, a Kali sandbox, Neo4j attack graphs, and optional REA/Ghidra reversing for authorized kill-chain testing, CLI/MCP integration, and SDK usage; [official website](https://decepticon.red/) | Requires explicit written authorization and isolated lab environments; RoE checks do not replace network or privilege isolation, and external LLM calls follow the model provider's data policy; reported XBOW benchmark runs (102/104) supply challenge vulnerability tags as hints, Offensive Vaccine remains planned, and the codebase is undergoing a Rust rewrite; related: [REA](https://github.com/morluto/rea), [Ghidra](https://github.com/NationalSecurityAgency/ghidra); reviewed: 2026-12-09 |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NationalSecurityAgency/ghidra?style=social) | Foundational RE tools | NSA's open-source software reverse engineering framework with disassembly, decompilation, graphing, and scripting; supports interactive and automated analysis and serves as a native analysis engine behind AI-assisted reverse engineering tools such as REA | Not AI-native; decompiler and analysis output still requires analyst verification; related: [REA](https://github.com/morluto/rea); reviewed: 2026-11-30 |
-| [angr](https://github.com/angr/angr)<br>![GitHub Repo stars](https://img.shields.io/github/stars/angr/angr?style=social) | Foundational RE tools | Python binary analysis framework from UC Santa Barbara's security lab, ASU SEFCOM, and the Shellphish community; supports symbolic execution, control-flow and data-dependency analysis, and decompilation; usable as a backend for AI binary-analysis agents | Symbolic execution faces path explosion on large real-world binaries; results depend on environment and library modeling; reviewed: 2026-11-30 |
-| [frida](https://github.com/frida/frida)<br>![GitHub Repo stars](https://img.shields.io/github/stars/frida/frida?style=social) | Foundational RE tools | Cross-platform dynamic instrumentation toolkit; injects scripts into running processes to observe and modify runtime behavior; useful as a runtime-capture backend for AI-assisted analysis | Only observes executed paths; requires injection permissions on the target and can be blocked by anti-debug or anti-tamper protections; reviewed: 2026-11-30 |
+**Tool categories:**
+- [Red teaming & evaluation](#cat-red-teaming)
+- [Application protection](#cat-application-protection)
+- [Agent & MCP security](#cat-agent-mcp)
+- [Model & data security](#cat-model-data)
+- [Agent evaluation](#cat-agent-evaluation)
+- [Model safety evaluation](#cat-model-safety)
+- [Training-free model modification](#cat-model-modification)
+- [Cybersecurity evaluation](#cat-cyber-evaluation)
+- [AI-assisted reverse engineering](#cat-ai-re)
+- [Autonomous red teaming](#cat-autonomous-red-teaming)
+- [Foundational RE tools](#cat-foundational-re)
+
+<a id="cat-red-teaming"></a>
+### Red teaming & evaluation
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [garak](https://github.com/NVIDIA/garak)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA/garak?style=social) | LLM vulnerability scanner with probes for prompt injection, data leakage, jailbreaks, and other weaknesses; useful for baseline scanning | Results depend on probes and detectors and require validation against the actual application; related: [NVIDIA](#team-nvidia) |
+| [PyRIT](https://github.com/microsoft/PyRIT)<br>![GitHub Repo stars](https://img.shields.io/github/stars/microsoft/PyRIT?style=social) | Generative AI risk identification framework for orchestrating attacks, target interactions, and scoring | Requires target configuration and evaluation criteria; one run does not constitute a complete assessment; related: [Microsoft](#team-microsoft) |
+| [promptfoo](https://github.com/promptfoo/promptfoo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/promptfoo/promptfoo?style=social) | Testing and red teaming for prompts, agents, and RAG systems, with configuration-driven regression testing and CI integration | Distinguish open-source capabilities from hosted services; coverage depends on test configuration and accessible interfaces |
+
+<a id="cat-application-protection"></a>
+### Application protection
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NVIDIA-NeMo/Guardrails?style=social) | Programmable conversation and input/output constraints for LLM applications | Requires application-specific configuration and evaluation; guardrails do not replace tool permission controls; related: [NVIDIA](#team-nvidia) |
+| [LLM Guard](https://github.com/protectai/llm-guard)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/llm-guard?style=social) | Input/output scanning and processing toolkit for LLM interactions, including sensitive information and prompt injection checks | Scanners differ in false positives, false negatives, and operating cost; evaluate each for the intended use case |
+
+<a id="cat-agent-mcp"></a>
+### Agent & MCP security
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Agent Scan](https://github.com/snyk/agent-scan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/snyk/agent-scan?style=social) | Security scanning for agent components, MCP servers, and skills; the former MCP-Scan project has moved here | Review data handling and service dependencies for the chosen scanning mode; scanning does not replace runtime authorization and isolation |
+
+<a id="cat-model-data"></a>
+### Model & data security
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Adversarial Robustness Toolbox (ART)](https://github.com/Trusted-AI/adversarial-robustness-toolbox)<br>![GitHub Repo stars](https://img.shields.io/github/stars/Trusted-AI/adversarial-robustness-toolbox?style=social) | Machine learning security research toolkit covering evasion, poisoning, model extraction, and privacy inference | Check model interfaces and attack assumptions; experimental results do not directly establish production risk |
+| [ModelScan](https://github.com/protectai/modelscan)<br>![GitHub Repo stars](https://img.shields.io/github/stars/protectai/modelscan?style=social) | Scans serialized model files for unsafe code; useful when importing models and reviewing the model supply chain | Coverage depends on supported formats and detection rules; a clean scan does not establish the absence of backdoors or other risks |
+
+<a id="cat-agent-evaluation"></a>
+### Agent evaluation
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [AgentDojo](https://github.com/ethz-spylab/agentdojo)<br>![GitHub Repo stars](https://img.shields.io/github/stars/ethz-spylab/agentdojo?style=social) | Evaluates prompt injection attacks and defenses for agents performing tool-use tasks | Examine both legitimate task completion and attack outcomes; related: [SPY Lab](#team-spylab), [Florian Tramèr](#person-florian) |
+
+<a id="cat-model-safety"></a>
+### Model safety evaluation
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [HarmBench](https://github.com/centerforaisafety/HarmBench)<br>![GitHub Repo stars](https://img.shields.io/github/stars/centerforaisafety/HarmBench?style=social) | Automated red teaming and robust refusal evaluation framework for studying jailbreaks and model refusal behavior | Focuses on model safety behavior; results do not directly establish application permission or data isolation security |
+| [XSTest](https://github.com/paul-rottger/xstest)<br>![GitHub Repo stars](https://img.shields.io/github/stars/paul-rottger/xstest?style=social) | Benchmark of 250 safe prompts and 200 unsafe contrast prompts for evaluating exaggerated safety (over-refusal) behaviors in LLMs; includes [NAACL 2024 paper](https://aclanthology.org/2024.naacl-long.301/) and automated classification scripts | Focuses on single-turn English refusal calibration rather than application permissions or data isolation; interpret safe prompts alongside the 200 unsafe contrast prompts and verify automated classifier judgments; reviewed: 2026-12-10 |
+
+<a id="cat-model-modification"></a>
+### Training-free model modification
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Heretic](https://github.com/p-e-w/heretic)<br>![GitHub Repo stars](https://img.shields.io/github/stars/p-e-w/heretic?style=social) | Commonly used for automated abliteration and censorship removal; jointly optimizes refusal rate and KL divergence via Optuna TPE, with pluggable modifiers (arbitrary-rank ablation and directional ablation) and scorer plugins, plus configurations for reducing slop and sycophancy | Upstream repository archived on 2026-11-28 ([notice](https://github.com/p-e-w/heretic/issues/601)); retained for its reproducible workflow and community forks; AGPL-3.0; edited models still need independent safety and capability checks (e.g., [HarmBench](https://github.com/centerforaisafety/HarmBench), [XSTest](https://github.com/paul-rottger/xstest)); reviewed: 2026-12-15 |
+| [OBLITERATUS](https://github.com/elder-plinius/OBLITERATUS)<br>![GitHub Repo stars](https://img.shields.io/github/stars/elder-plinius/OBLITERATUS?style=social) | Commonly used for abliteration and censorship removal as an LLM interpretability and alignment research suite; supports MoE expert-granular ablation, CoT-aware ablation, whitened SVD extraction, 15 analysis modules, reversible activation steering, GGUF editing and quantization planning, and checkpoint verification | Feature-heavy with substantial GPU requirements for larger models; `main` documentation may cover features ahead of the latest tagged release; local CLI telemetry is opt-in, while Hugging Face Spaces telemetry is on by default; verify edited models independently; reviewed: 2026-12-15 |
+
+<a id="cat-cyber-evaluation"></a>
+### Cybersecurity evaluation
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [CyberSecEval](https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks)<br>![GitHub Repo stars](https://img.shields.io/github/stars/meta-llama/PurpleLlama?style=social) | Cybersecurity evaluation suite within Purple Llama for studying model-related security risks and capabilities | Sub-benchmarks measure different properties; align tasks and versions before comparing results; related: [Meta Purple Llama](#team-meta) |
+
+<a id="cat-ai-re"></a>
+### AI-assisted reverse engineering
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [REA (Reverse Engineer Anything)](https://github.com/morluto/rea)<br>![GitHub Repo stars](https://img.shields.io/github/stars/morluto/rea?style=social) | CLI and MCP tools connecting coding agents to binary, application, and runtime analysis; useful for AI-assisted reverse engineering and security investigation; [official website](https://rea.tools/) | Native analysis depends on engines such as Ghidra or Hopper and their supported targets; runtime capture uses the user's permissions, and analysis results passed to the agent are subject to its model provider's data policy; reviewed: 2026-10-29 |
+
+<a id="cat-autonomous-red-teaming"></a>
+### Autonomous red teaming
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon)<br>![GitHub Repo stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=social) | Multi-agent autonomous red-teaming framework using LangGraph, a Kali sandbox, Neo4j attack graphs, and optional REA/Ghidra reversing for authorized kill-chain testing, CLI/MCP integration, and SDK usage; [official website](https://decepticon.red/) | Requires explicit written authorization and isolated lab environments; RoE checks do not replace network or privilege isolation, and external LLM calls follow the model provider's data policy; reported XBOW benchmark runs (102/104) supply challenge vulnerability tags as hints, Offensive Vaccine remains planned, and the codebase is undergoing a Rust rewrite; related: [REA](https://github.com/morluto/rea), [Ghidra](https://github.com/NationalSecurityAgency/ghidra); reviewed: 2026-12-09 |
+
+<a id="cat-foundational-re"></a>
+### Foundational RE tools
+
+| Tool | Purpose and use cases | Limitations and considerations |
+| --- | --- | --- |
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra)<br>![GitHub Repo stars](https://img.shields.io/github/stars/NationalSecurityAgency/ghidra?style=social) | NSA's open-source software reverse engineering framework with disassembly, decompilation, graphing, and scripting; supports interactive and automated analysis and serves as a native analysis engine behind AI-assisted reverse engineering tools such as REA | Not AI-native; decompiler and analysis output still requires analyst verification; related: [REA](https://github.com/morluto/rea); reviewed: 2026-11-30 |
+| [angr](https://github.com/angr/angr)<br>![GitHub Repo stars](https://img.shields.io/github/stars/angr/angr?style=social) | Python binary analysis framework from UC Santa Barbara's security lab, ASU SEFCOM, and the Shellphish community; supports symbolic execution, control-flow and data-dependency analysis, and decompilation; usable as a backend for AI binary-analysis agents | Symbolic execution faces path explosion on large real-world binaries; results depend on environment and library modeling; reviewed: 2026-11-30 |
+| [frida](https://github.com/frida/frida)<br>![GitHub Repo stars](https://img.shields.io/github/stars/frida/frida?style=social) | Cross-platform dynamic instrumentation toolkit; injects scripts into running processes to observe and modify runtime behavior; useful as a runtime-capture backend for AI-assisted analysis | Only observes executed paths; requires injection permissions on the target and can be blocked by anti-debug or anti-tamper protections; reviewed: 2026-11-30 |
 
 <a id="people"></a>
 ## People
